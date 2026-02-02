@@ -1,0 +1,44 @@
+# Agent Configuration Example
+# Copy this file to agent.yaml and customize
+
+agent:
+  # Hostname identifier (defaults to system hostname)
+  hostname: null
+
+  # Metric collection interval in seconds
+  collection_interval: 5
+
+  # Collector API endpoint
+  collector_url: "http://localhost:8000"
+
+  # Authentication
+  auth_token: "your-bearer-token-here"
+
+  # Local buffering (when collector is unreachable)
+  buffer:
+    enabled: true
+    max_size: 10000  # Maximum number of metrics to buffer
+    storage_path: "/tmp/metrics_buffer.json"
+
+# Metric collection settings
+metrics:
+  cpu:
+    enabled: true
+    per_core: true
+
+  memory:
+    enabled: true
+    include_swap: true
+
+  disk:
+    enabled: true
+    mount_points: []  # Empty = all mount points
+
+  network:
+    enabled: true
+    interfaces: []  # Empty = all interfaces
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "/var/log/monitoring-agent.log"
